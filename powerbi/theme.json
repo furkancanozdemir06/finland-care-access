@@ -1,0 +1,40 @@
+{
+  "name": "Access to care",
+  "dataColors": ["#2F6690", "#8A94A0", "#D9822B", "#16425B", "#81A4CD", "#5C6B73"],
+  "foreground": "#1C2B39",
+  "background": "#FFFFFF",
+  "tableAccent": "#16425B",
+  "textClasses": {
+    "callout": { "fontSize": 28, "fontFace": "Segoe UI Semibold", "color": "#16425B" },
+    "title": { "fontSize": 14, "fontFace": "Segoe UI Semibold", "color": "#16425B" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#D3DEE8" } }, "radius": 10, "width": 1 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#E6EEF5" } }, "transparency": 0 }]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#FFFFFF" } }, "backColor": { "solid": { "color": "#16425B" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "fontColor": { "solid": { "color": "#FFFFFF" } }, "backColor": { "solid": { "color": "#16425B" } } }]
+      }
+    }
+  }
+}

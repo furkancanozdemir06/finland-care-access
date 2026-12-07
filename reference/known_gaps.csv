@@ -1,0 +1,11 @@
+indicator_id,region_code,from_year,to_year,reason
+6411,04,2021,2025,THL: visit data incomplete for Vantaa and Kerava
+6411,90,2021,2023,THL: visit data incomplete for Helsinki until 2024
+2676,03,2021,2024,THL: data may be incomplete for Kauniainen (part of this county)
+2676,04,2019,2024,THL: data may be incomplete for Vantaa (2019-) and Kerava (2021-)
+2676,90,2021,2024,THL: data may be incomplete for Helsinki
+3336,01,2015,2025,THL: Uusimaa counties are reported by HUS and not shown per county
+3336,02,2015,2025,THL: Uusimaa counties are reported by HUS and not shown per county
+3336,03,2015,2025,THL: Uusimaa counties are reported by HUS and not shown per county
+3336,04,2015,2025,THL: Uusimaa counties are reported by HUS and not shown per county
+3336,90,2021,2024,THL: Helsinki data missing from May 2021 until the start of 2025

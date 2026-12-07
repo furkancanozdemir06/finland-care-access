@@ -1,0 +1,5 @@
+indicator_id,short_name,unit,comparable_between_counties,note
+6411,GP wait over 7 days,% of appointments,true,Whole-year figures from 2021
+2676,GP wait over 7 days (old March series),% of appointments,true,March only; ended 2024; never joined to 6411
+3336,Specialist wait over 6 months,per 10 000 residents,true,Average of monthly reports
+5081,Primary care emergency visits,per 1 000 residents,false,THL: not comparable across producers; use for trends within a county only

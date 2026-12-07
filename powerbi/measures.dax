@@ -1,0 +1,31 @@
+-- Create each one with New measure. Replace the default "Measure =" text completely before pasting.
+
+County value = IF ( HASONEVALUE ( dim_indicator[indicator_id] ) && HASONEVALUE ( dim_county[county_code] ) && HASONEVALUE ( dim_year[year] ), MAX ( fact_observation[value] ) )
+
+National value = IF ( HASONEVALUE ( dim_indicator[indicator_id] ) && HASONEVALUE ( dim_year[year] ), CALCULATE ( MAX ( fact_observation[national_value] ), REMOVEFILTERS ( dim_county ) ) )
+
+Gap to national = IF ( NOT ISBLANK ( [County value] ), [County value] - [National value] )
+
+Change from previous year = VAR y = SELECTEDVALUE ( dim_year[year] ) VAR prev = CALCULATE ( [County value], REMOVEFILTERS ( dim_year ), dim_year[year] = y - 1 ) RETURN IF ( NOT ISBLANK ( [County value] ) && NOT ISBLANK ( prev ), [County value] - prev )
+
+Counties above national = COUNTROWS ( FILTER ( VALUES ( dim_county[county_code] ), [Gap to national] > 0 ) )
+
+Rows OK % = DIVIDE ( CALCULATE ( COUNTROWS ( fact_observation ), fact_observation[quality_status] = "OK" ), COUNTROWS ( fact_observation ) )
+
+Bar colour = SWITCH ( TRUE (), SELECTEDVALUE ( fact_observation[quality_status] ) = "Known gap", "#A6A6A6", [Gap to national] > 0, "#D9822B", "#2F6690" )
+
+Chart title = SWITCH ( SELECTEDVALUE ( dim_indicator[indicator_id] ), 6411, "Waited more than 7 days for a doctor's appointment (% of appointments)", 3336, "Waiting more than 6 months for specialised care (per 10 000 residents)", "Select one indicator" ) & ", " & SELECTEDVALUE ( dim_year[year] )
+
+-- Page 2
+
+Comparable national = IF ( SELECTEDVALUE ( dim_indicator[comparable_between_counties] ) = TRUE (), [National value] )
+
+Trend title = SELECTEDVALUE ( dim_county[county], "Select one county" ) & ": " & SWITCH ( SELECTEDVALUE ( dim_indicator[indicator_id] ), 6411, "waited more than 7 days for a doctor's appointment (% of appointments)", 3336, "waiting more than 6 months for specialised care (per 10 000 residents)", 5081, "emergency visits in primary care (per 1 000 residents)", "select one indicator" )
+
+Years to check = VAR t = FILTER ( fact_observation, fact_observation[quality_status] <> "OK" ) RETURN IF ( ISEMPTY ( t ), "None", CONCATENATEX ( t, fact_observation[year] & " (" & fact_observation[quality_status] & ")", ", ", fact_observation[year], ASC ) )
+
+-- Page 3
+
+Status = SELECTEDVALUE ( fact_observation[quality_status] )
+
+Status colour = SWITCH ( [Status], "OK", "#BFD7EA", "Review", "#F2A65A", "Known gap", "#B0B0B0", "Missing", "#F4F4F4" )
